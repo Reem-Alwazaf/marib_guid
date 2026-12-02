@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل مأرب الشامل</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =====================================
+       1. رأس الصفحة
+  ===================================== -->
+  <header class="header">
+    <div class="header-right">
+      <button type="button" id="menuBtn" class="menu-btn" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+      <a href="#home" class="logo" data-action="home">
+        <span>MARIB</span>
+        <small>دليل مأرب الشامل</small>
+      </a>
+    </div>
+
+    <nav class="header-actions" aria-label="روابط سريعة">
+      <button type="button" class="header-btn" data-action="news">
+        أخبار مأرب
+        <span id="headerUnreadBadge" class="unread-badge" hidden>0</span>
+      </button>
+
+      <button type="button" class="header-btn" data-action="contact">
+        تواصل بنا
+      </button>
+
+      <button type="button" id="headerAuthBtn" class="header-btn header-auth-btn" data-action="login">
+        تسجيل الدخول
+      </button>
+    </nav>
+  </header>
+
+  <!-- =====================================
+       2. القائمة الجانبية
+  ===================================== -->
+  <div id="menuOverlay" class="menu-overlay"></div>
+  <aside id="sideMenu" class="side-menu" aria-label="القائمة الجانبية">
+    <div class="menu-header">
+      <h2>القائمة</h2>
+      <button type="button" id="closeMenuBtn" aria-label="إغلاق القائمة">×</button>
+    </div>
+
+    <button type="button" data-action="home">الرئيسية</button>
+    <button type="button" data-action="news">
+      أخبار مأرب
+      <span id="menuUnreadBadge" class="unread-badge" hidden>0</span>
+    </button>
+    <button type="button" id="menuAuthBtn" data-action="login">تسجيل الدخول</button>
+    <button type="button" data-action="sectors">القطاعات</button>
+    <button type="button" data-action="services">الخدمات</button>
+  </aside>
+
+  <!-- =====================================
+       3. الصفحة الرئيسية
+  ===================================== -->
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+       
+        <h1 class="hero-title">WELCOM TO MARIB</h1>
+        <p class="hero-description">
+          جميع الفنادق، المطاعم، المستشفيات، المعالم، والخدمات في مكان واحد
+        </p>
+        <button type="button" id="exploreBtn" class="primary-btn">جد وجهتك</button>
+      </div>
+    </section>
+
+    <!-- =====================================
+         4. صفحة جد وجهتك (3 خيارات)
+    ===================================== -->
+    <section id="hubSection" class="page-section" hidden>
+      <div class="section-heading">
+        <h2>جد وجهتك في مأرب</h2>
+        <p>اختر القسم الذي تود استكشافه</p>
+      </div>
+
+      <div class="hub-grid">
+        <button type="button" class="hub-card" data-action="sectors">
+          <span>🏛️</span>
+          <strong>القطاعات</strong>
+          <small>تصفح جميع القطاعات والأماكن في مدينة مأرب</small>
+        </button>
+
+        <button type="button" class="hub-card" data-action="services">
+          <span>🛠️</span>
+          <strong>الخدمات</strong>
+          <small>توصب، الصيانة، التجميل، التصوير، والوجبات المنزلية,مندوبات شي ان,تصليح سيارات</small>
+        </button>
+
+        <button type="button" class="hub-card" data-action="contact">
+          <span>📞</span>
+          <strong>التواصل بنا</strong>
+          <small>تواصل مع إدارة دليل مأرب لإضافة مكانك أو للاستفسار</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================
+         5. قسم القطاعات (نفس التصميم والبيانات تماماً)
+    ===================================== -->
+    <section id="sectorsSection" class="page-section" hidden>
+      <div class="section-heading">
+        <h2>قطاعات دليل مأرب</h2>
+        <p>ابحث في الدليل أو اختر القطاع المناسب</p>
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="ابحث عن مكان، فندق، مطعم، مستشفى، أو حي..." />
+        <button type="button" id="searchBtn">بحث</button>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+
+      <div class="categories-container">
+        <button type="button" class="category-card" data-category="hotels"><span>🏨</span><strong>الفنادق والشقق الفندقية</strong></button>
+        <button type="button" class="category-card" data-category="restaurants"><span>🍽️</span><strong>المطاعم</strong></button>
+        <button type="button" class="category-card" data-category="cafes"><span>☕</span><strong>المقاهي والاستراحات</strong></button>
+        <button type="button" class="category-card" data-category="parks"><span>🌳</span><strong>الحدائق والترفيه</strong></button>
+        <button type="button" class="category-card" data-category="pools"><span>🏊</span><strong>المسابح والنوادي</strong></button>
+        <button type="button" class="category-card" data-category="markets"><span>🛍️</span><strong>المولات والأسواق والتسوق</strong></button>
+        <button type="button" class="category-card" data-category="hospitals"><span>🏥</span><strong>المستشفيات</strong></button>
+        <button type="button" class="category-card" data-category="labs"><span>🧪</span><strong>المختبرات الطبية</strong></button>
+        <button type="button" class="category-card" data-category="government"><span>🏢</span><strong>الجهات الحكومية والخدمية</strong></button>
+        <button type="button" class="category-card" data-category="schools"><span>🏫</span><strong>المدارس</strong></button>
+        <button type="button" class="category-card" data-category="universities"><span>🎓</span><strong>الجامعات والكليات</strong></button>
+        <button type="button" class="category-card" data-category="institutes"><span>📚</span><strong>المعاهد ومراكز التدريب</strong></button>
+        <button type="button" class="category-card" data-category="tourism"><span>🏺</span><strong>المعالم السياحية والتاريخية</strong></button>
+      </div>
+    </section>
+
+    <!-- =====================================
+         6. قسم عرض الأماكن داخل القطاع
+    ===================================== -->
+    <section id="placesSection" class="page-section" hidden>
+      <div class="places-header">
+        <button type="button" id="backToCategories" class="back-button">← العودة إلى القطاعات</button>
+        <h2 id="placesTitle">القطاع</h2>
+        <p id="placesDescription">عدد النتائج: 0</p>
+      </div>
+
+      <div class="category-search">
+        <input type="search" id="categorySearchInput" placeholder="ابحث داخل هذا القطاع..." />
+      </div>
+
+      <div class="places-filters">
+        <label for="placesSort">ترتيب حسب:</label>
+        <select id="placesSort">
+          <option value="name-asc">الاسم (أ - ي)</option>
+          <option value="name-desc">الاسم (ي - أ)</option>
+        </select>
+      </div>
+
+      <div id="placesContainer" class="places-container"></div>
+      <p id="placesEmptyMessage" class="empty-message" hidden>لا توجد أماكن مطابقة لبحثك.</p>
+    </section>
+
+    <!-- =====================================
+         7. قسم الخدمات (محمي بتسجيل الدخول)
+    ===================================== -->
+    <section id="servicesSection" class="page-section" hidden>
+      <div class="section-heading">
+        <h2>خدمات مأرب</h2>
+        <p>أرقام ومقدمو الخدمات السريعة في مأرب</p>
+      </div>
+
+      <!-- رسالة تظهر فقط إذا لم يسجل المستخدم دخوله -->
+      <div id="servicesAuthGate" class="auth-gate-box" hidden>
+        <p class="auth-gate-text">لتحصل على خدمات مأرب سجل دخولك</p>
+        <button type="button" id="servicesLoginBtn" class="primary-btn">تسجيل الدخول</button>
+      </div>
+
+      <!-- قائمة الخدمات الست (تظهر فقط بعد تسجيل الدخول) -->
+      <div id="servicesGrid" class="categories-container" hidden></div>
+    </section>
+
+    <!-- =====================================
+         8. قسم مقدمي الخدمة المختارة
+    ===================================== -->
+    <section id="providersSection" class="page-section" hidden>
+      <div class="places-header">
+        <button type="button" id="backToServices" class="back-button">← العودة إلى الخدمات</button>
+        <h2 id="providersTitle">الخدمة</h2>
+        <p>قائمة المتاجر ومقدمي الخدمة</p>
+      </div>
+
+      <div id="providersContainer" class="providers-container"></div>
+      <p id="providersEmpty" class="empty-message" hidden>لم يتم إضافة متاجر أو أرقام لهذه الخدمة بعد.</p>
+    </section>
+
+    <!-- =====================================
+         9. صفحة أخبار مأرب (مقروء / غير مقروء)
+    ===================================== -->
+    <section id="newsSection" class="page-section" hidden>
+      <div class="section-heading">
+        <h2>أخبار مأرب</h2>
+        <p>آخر الأخبار والمستجدات في مدينة مأرب</p>
+      </div>
+
+      <div class="news-stats-bar">
+        <div class="news-stat-card unread">
+          <span>غير مقروء</span>
+          <strong id="unreadNewsCount">0</strong>
+        </div>
+        <div class="news-stat-card read">
+          <span>مقروء</span>
+          <strong id="readNewsCount">0</strong>
+        </div>
+        <button type="button" id="markAllNewsReadBtn" class="back-button">تحديد الكل كمقروء</button>
+      </div>
+
+      <div id="newsPageList" class="news-page-list"></div>
+    </section>
+
+    <!-- =====================================
+         10. قسم تواصل بنا
+    ===================================== -->
+    <section id="contactSection" class="page-section" hidden>
+      <div class="section-heading">
+        <h2>تواصل بنا</h2>
+        <p>نسعد بتواصلكم واستفساراتكم واقتراحاتكم</p>
+      </div>
+
+      <div class="contact-card">
+        <p>لاضافة مكانك او خدمتك الى دليلنا </p>
+       <p>
+ او الاستفسار والدعم الفني، يمكنك الاتصال بنا على الرقم
+  <a href="tel:+967772462017"><bdi dir="ltr">+967 7724 62017</bdi></a>.
+</p>
+<p>
+  يمكنك مراسلتنا عبر البريد الإلكتروني
+  <a href="mailto:ayonalreem2022@gmail.com">ayonalreem2022@gmail.com</a>
+  وسنقوم بالرد في أقرب وقت.
+</p>
+
+        <p><strong>(ريم هاشم-شهد زيلعي-هاجر الحباري-صفا بعيس)<br>إدارة دليل مأرب</strong></p>
+        <p>مأرب – الجمهورية اليمنية</p>
+        <button type="button" class="back-button" data-action="home">العودة للرئيسية</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================
+       11. نافذة تفاصيل المكان
+  ===================================== -->
+  <div id="detailsModal" class="details-modal" hidden>
+    <div class="details-content">
+      <button type="button" id="closeModal" class="close-modal" aria-label="إغلاق">×</button>
+      <div class="details-image-container">
+        <img id="detailsImage" src="" alt="" />
+      </div>
+      <div class="details-information">
+        <h2 id="detailsName">اسم المكان</h2>
+        <p id="detailsCategory">القطاع</p>
+
+        <div class="details-item">
+          <h3>نبذة عن المكان</h3>
+          <p id="detailsDescription"></p>
+        </div>
+
+        <div class="details-item">
+          <h3>الموقع</h3>
+          <p id="detailsLocation"></p>
+        </div>
+
+        <div class="details-item">
+          <h3>رقم الهاتف</h3>
+          <p id="detailsPhone"></p>
+        </div>
+
+        <div class="details-item">
+          <h3>الخدمات والتخصصات</h3>
+          <p id="detailsSpecialties"></p>
+        </div>
+
+        <div class="details-item">
+          <h3>معلومات إضافية</h3>
+          <p id="detailsExtra"></p>
+        </div>
+
+        <div class="details-actions">
+          <a id="detailsMapLink" class="action-link" href="#" hidden>الموقع على الخريطة</a>
+          <a id="detailsCallLink" class="action-link" href="#" hidden>اتصال مباشر</a>
+          <a id="detailsWebsite" class="action-link" href="#" hidden>الموقع الإلكتروني</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================
+       12. نافذة تسجيل الدخول / إنشاء حساب
+  ===================================== -->
+  <div id="loginModal" class="popup-modal" hidden>
+    <div class="popup-content">
+      <button type="button" class="close-popup" data-close-modal="loginModal" aria-label="إغلاق">×</button>
+      <h2 id="authModalTitle">تسجيل الدخول</h2>
+      <p id="authModalSubtitle" class="login-note">سجل دخولك للوصول الكامل إلى خدمات مأرب</p>
+
+      <div class="auth-tabs">
+        <button type="button" id="tabLoginBtn" class="auth-tab active">تسجيل الدخول</button>
+        <button type="button" id="tabRegisterBtn" class="auth-tab">إنشاء حساب</button>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div id="registerNameGroup" hidden>
+          <label for="registerName">الاسم الكامل</label>
+          <input type="text" id="registerName" placeholder="أدخل اسمك" />
+        </div>
+
+        <label for="loginEmail">البريد الإلكتروني</label>
+        <input type="email" id="loginEmail" placeholder="example@email.com" required />
+
+        <label for="loginPassword">كلمة المرور</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" required />
+
+        <p id="loginMessage"></p>
+        <button type="submit" id="authSubmitBtn">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================
+       13. نافذة الحساب الشخصي (بعد تسجيل الدخول)
+  ===================================== -->
+  <div id="accountModal" class="popup-modal" hidden>
+    <div class="popup-content">
+      <button type="button" class="close-popup" data-close-modal="accountModal" aria-label="إغلاق">×</button>
+      <h2>حسابي</h2>
+      <div class="account-info-box">
+        <p><strong>الاسم:</strong> <span id="accountUserName">-</span></p>
+        <p><strong>البريد الإلكتروني:</strong> <span id="accountUserEmail" dir="ltr">-</span></p>
+      </div>
+      <div class="account-actions">
+        <button type="button" class="primary-btn" id="goServicesFromAccountBtn">الذهاب إلى خدمات مأرب</button>
+        <button type="button" class="back-button logout-btn" data-action="logout">تسجيل الخروج</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================
+       14. تذييل الموقع
+  ===================================== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <h2>دليل مأرب الشامل</h2>
+      <p>مرجعك المتكامل للأماكن والخدمات في محافظة مأرب</p>
+
+      <div class="footer-columns">
+        <div>
+          <h3>عن الدليل</h3>
+          <p>منصة تهدف لتسهيل الوصول إلى جميع المنشآت والخدمات في مدينة مأرب.</p>
+        </div>
+        <div>
+          <h3>روابط سريعة</h3>
+          <a href="#home" data-action="home">الرئيسية</a>
+          <a href="#sectors" data-action="sectors">القطاعات</a>
+          <a href="#services" data-action="services">الخدمات</a>
+          <a href="#news" data-action="news">أخبار مأرب</a>
+        </div>
+        <div>
+          <h3>تواصل معنا</h3>
+          <a href="#contact" data-action="contact">صفحة التواصل</a>
+        </div>
+      </div>
+
+      <p class="copyright">© 2026 دليل مأرب الشامل - جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
